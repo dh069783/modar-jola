@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f1eb">
+<title>Mudar & Joula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f8f3ed;--cream:#fffaf5;--ink:#35463d;--sage:#829486;--sage2:#dce4da;--rose:#c58e83;--gold:#b69a70;--muted:#8b8b7e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Cairo",sans-serif;font-weight:400}a{color:inherit;text-decoration:none}button{font:inherit}.grain{position:fixed;inset:0;pointer-events:none;z-index:20;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E")}
+.intro{position:fixed;z-index:30;inset:0;background:radial-gradient(circle at 50% 40%,#fffaf5,#eee6dc 75%);display:grid;place-items:center;padding:25px;transition:opacity .9s,visibility .9s}.intro:before{content:"";position:absolute;inset:14px;border:1px solid #cbb99b}.intro:after{content:"";position:absolute;inset:20px;border:1px solid #e1d5c3}.intro.hide{opacity:0;visibility:hidden;pointer-events:none}.intro-inner{position:relative;z-index:1;text-align:center;width:min(100%,520px)}.intro-small{font-size:11px;letter-spacing:2px;color:var(--muted)}.intro-names{font:300 clamp(54px,11vw,82px)/1.1 "Cormorant Garamond",serif;direction:ltr;margin:16px 0 8px;color:var(--ink)}.intro-names em{color:var(--rose);font-weight:300}.intro-sub{font-size:14px;color:#777c70;margin:0 0 35px}.envelope-btn{border:0;background:none;cursor:pointer;padding:0}.envelope{position:relative;width:210px;height:140px;margin:auto;filter:drop-shadow(0 13px 15px #8e79602b);transition:transform .35s}.envelope-btn:hover .envelope{transform:translateY(-5px)}.env-back,.env-front,.env-flap,.env-letter{position:absolute;inset:0}.env-back{background:#d9c8b3;border-radius:4px}.env-letter{inset:10px 20px 8px;background:#fffaf4;transition:transform .8s;box-shadow:0 2px 6px #0001}.env-flap{background:#e8d9c6;clip-path:polygon(0 0,100% 0,50% 68%);transform-origin:top;transition:transform .8s;z-index:3}.env-front{background:#cfbda5;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);z-index:4}.seal{position:absolute;z-index:5;left:50%;top:51%;transform:translate(-50%,-50%);width:43px;height:43px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d4a39a,#a96e68 75%);border:1px solid #f1d8c8;color:#fff4e8;display:grid;place-items:center;font:500 17px "Cormorant Garamond",serif;direction:ltr}.envelope-btn.open .env-flap{transform:rotateX(180deg)}.envelope-btn.open .env-letter{transform:translateY(-48px)}.tap{display:block;margin-top:22px;color:#927a60;font-size:11px;letter-spacing:1px}.tap b{color:var(--rose);font-size:17px;margin-right:5px}
+.site{opacity:0;visibility:hidden;transition:opacity 1s}.site.show{opacity:1;visibility:visible}
+.hero{min-height:790px;height:100svh;max-height:980px;position:relative;display:grid;place-items:center;text-align:center;overflow:hidden;background:#d9dfd5}.hero-photo{position:absolute;inset:0;background:linear-gradient(180deg,#26372c30,#26372c44),url("https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2200&q=88") center 52%/cover;animation:zoom 18s ease-out forwards}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#17271d40 0%,#17271d18 35%,#17271d70 100%)}.hero-frame{position:absolute;z-index:1;inset:22px;border:1px solid #fff9}.hero-content{position:relative;z-index:2;color:#fffaf3;padding:30px 18px}.hero-kicker{font-size:12px;letter-spacing:2px;color:#f2e7d8}.hero-title{font:300 clamp(65px,12vw,125px)/.95 "Cormorant Garamond",serif;direction:ltr;margin:25px 0 20px;text-shadow:0 3px 25px #0002}.hero-title em{color:#f0c9bd;font-weight:300}.hero-line{width:55px;height:1px;background:#e8cbb7;margin:25px auto}.hero-message{font-size:17px;line-height:2;color:#fffaf3}.hero-date{font:400 18px "Cormorant Garamond",serif;letter-spacing:3px;direction:ltr;margin-top:27px}.hero-place{font-size:14px;margin-top:9px;color:#f1e7db}.scroll{position:absolute;z-index:2;bottom:32px;left:50%;transform:translateX(-50%);font-size:10px;color:#fff;letter-spacing:1px}.scroll:after{content:"";display:block;width:1px;height:35px;background:#fff;margin:9px auto 0}
+.section{padding:95px 22px}.welcome{text-align:center;background:var(--cream)}.tiny-flower{font-size:23px;color:var(--rose);margin-bottom:13px}.section-label{font-size:11px;color:var(--rose);letter-spacing:1px}.welcome h2{font-size:clamp(28px,5vw,43px);font-weight:400;line-height:1.8;margin:15px auto 8px}.welcome p{max-width:570px;margin:0 auto;color:#777d71;font-size:15px;line-height:2.2}.names-card{direction:ltr;font:300 clamp(42px,8vw,68px)/1 "Cormorant Garamond",serif;color:var(--ink);margin:26px 0}.names-card em{color:var(--rose);font-weight:300}.photo-band{max-width:1080px;margin:45px auto 0;height:380px;overflow:hidden;border-radius:180px 180px 5px 5px}.photo-band img{width:100%;height:100%;object-fit:cover;object-position:center 55%;filter:saturate(.78)}
+.details{background:var(--sage2);text-align:center;position:relative;overflow:hidden}.details:before,.details:after{content:"✿";position:absolute;color:#fff8;font-size:150px;line-height:1}.details:before{top:20px;right:-25px}.details:after{bottom:0;left:-25px}.details-head{position:relative;z-index:1;margin-bottom:38px}.details-head h2{font-size:clamp(30px,5vw,45px);font-weight:400;margin:8px 0}.details-head p{font-size:14px;color:#727e70;margin:0}.detail-grid{position:relative;z-index:1;max-width:900px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.detail-card{background:#fffaf4d9;border:1px solid #fff;padding:32px 16px 29px;border-radius:110px 110px 8px 8px;min-height:220px;display:flex;flex-direction:column;justify-content:center;align-items:center;box-shadow:0 12px 30px #6575680b}.detail-icon{font-size:24px;color:var(--rose);margin-bottom:10px}.detail-name{font-size:13px;color:#9b8067}.detail-main{font-size:20px;font-weight:600;margin:8px 0 4px;color:#405448}.detail-sub{font-size:13px;color:#85877b}.count-wrap{position:relative;z-index:1;margin:55px auto 0}.count-title{font-size:13px;color:#647567}.count{direction:ltr;display:flex;justify-content:center;align-items:center;gap:clamp(10px,3vw,30px);margin-top:18px}.count-unit{min-width:55px}.count-unit b{font:400 clamp(30px,6vw,48px) "Cormorant Garamond",serif;color:#43594b}.count-unit span{display:block;font-size:11px;color:#7a877b}.count-sep{font:300 28px "Cormorant Garamond",serif;color:#b38d7d;margin-top:-12px}
+.photo-section{background:var(--paper);display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;max-width:1200px;margin:auto}.photo-section img{width:100%;height:360px;object-fit:cover;border-radius:4px 100px 4px 4px;filter:saturate(.78)}.photo-words{text-align:center;padding:20px}.photo-words .orn{font-size:25px;color:var(--rose)}.photo-words h2{font:300 clamp(36px,6vw,58px)/1.15 "Cormorant Garamond",serif;direction:ltr;margin:18px 0;color:var(--ink)}.photo-words p{font-size:14px;color:#7e8176;line-height:2}
+.rsvp{text-align:center;background:#fffaf5}.rsvp h2{font-size:clamp(29px,5vw,43px);font-weight:400;margin:12px 0}.rsvp p{font-size:14px;color:#777d71;line-height:2}.rsvp-date{direction:ltr;font:400 29px "Cormorant Garamond",serif;letter-spacing:3px;color:#a87970;margin:18px 0 5px}.rsvp-note{font-size:12px!important;color:#9a9185!important}
+.footer{background:#34473c;color:#fff8ef;text-align:center;padding:65px 20px 25px}.footer-flower{color:#e1b5a8;font-size:24px}.footer-names{font:300 clamp(48px,9vw,76px) "Cormorant Garamond",serif;direction:ltr;margin:16px 0}.footer-names em{color:#e6b9aa;font-weight:300}.forever{font:italic 20px "Cormorant Garamond",serif;color:#ead8c7;direction:ltr}.footer-bottom{border-top:1px solid #ffffff30;margin:48px auto 0;padding-top:18px;max-width:800px;font-size:10px;color:#d8d1c4;display:flex;justify-content:space-between}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s}.reveal.in{opacity:1;transform:none}
+@keyframes zoom{to{transform:scale(1)}}@media(max-width:650px){.hero{min-height:720px}.hero-frame{inset:14px}.hero-title{font-size:70px}.hero-message{font-size:15px}.section{padding:75px 20px}.photo-band{height:270px;border-radius:130px 130px 4px 4px;margin-top:32px}.detail-grid{grid-template-columns:1fr;max-width:330px;gap:12px}.detail-card{min-height:150px;border-radius:90px 90px 6px 6px;padding:20px}.detail-icon{margin-bottom:3px}.details:before,.details:after{font-size:95px}.photo-section{grid-template-columns:1fr;gap:20px}.photo-section img{height:270px;border-radius:4px 85px 4px 4px}.photo-words{grid-row:1}.count{gap:9px}.count-unit{min-width:48px}.count-unit b{font-size:36px}.count-unit span{font-size:10px}.footer-bottom{font-size:9px;gap:10px}.intro-names{font-size:65px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Refined, understated finish */
+.intro{background:#f7f3ed}
+.intro:before{inset:18px;border-color:#d8cbb9}
+.intro:after{display:none}
+.intro-small{letter-spacing:1.2px}
+.envelope{filter:drop-shadow(0 8px 12px #76634a20)}
+.hero:after{background:linear-gradient(180deg,#17271d35 0%,#17271d12 38%,#17271d68 100%)}
+.hero-frame{inset:26px;border-color:#ffffffa8}
+.hero-content{max-width:760px}
+.hero-kicker{letter-spacing:1.5px}
+.hero-title{text-shadow:0 2px 18px #00000018}
+.section{padding-top:88px;padding-bottom:88px}
+.welcome{background:#fbf8f3}
+.section-label{letter-spacing:1.4px}
+.welcome h2,.details-head h2,.rsvp h2{letter-spacing:-.3px}
+.photo-band{border-radius:3px;max-width:980px;height:360px}
+.photo-band img{filter:saturate(.68) contrast(.97)}
+.details{background:#e7ece5}
+.details:before,.details:after{content:none;display:none}
+.details-head p{color:#778176}
+.detail-grid{gap:18px;max-width:940px}
+.detail-card{min-height:205px;border-radius:4px;background:#fbfaf6;border:1px solid #d5ded3;box-shadow:0 8px 24px #45584908;padding:30px 18px}
+.detail-icon{font-size:20px;color:#a78375}
+.detail-name{letter-spacing:.3px}
+.detail-main{font-weight:500;letter-spacing:.1px}
+.count-wrap{margin-top:48px}
+.count-unit b{font-weight:400}
+.photo-section{max-width:1120px;gap:46px}
+.photo-section img{border-radius:3px;height:390px;filter:saturate(.68) contrast(.98)}
+.photo-words .orn{display:none}
+.photo-words h2{font-weight:400;letter-spacing:.2px}
+.rsvp{background:#fbf8f3}
+.rsvp-date{letter-spacing:2px}
+.footer{background:#34463d;padding-top:58px}
+.footer-bottom{border-top-color:#ffffff24}
+.reveal{transform:translateY(14px);transition:opacity .75s ease,transform .75s ease}
+@media(max-width:650px){
+ .hero-frame{inset:15px}
+ .section{padding-top:68px;padding-bottom:68px}
+ .photo-band{height:250px;border-radius:2px}
+ .detail-grid{gap:10px}
+ .detail-card{min-height:142px;border-radius:3px;padding:18px}
+ .photo-section{gap:16px}
+ .photo-section img{height:265px;border-radius:2px}
+}
+</style></head>
+<body><div class="grain"></div>
+<div class="intro" id="intro">
+ <div class="intro-inner">
+  <div class="intro-small">بكل حب، ننتظركم لتشاركونا فرحتنا</div>
+  <h1 class="intro-names">Mudar <em>&</em> Joula</h1>
+  <p class="intro-sub">حكاية حبّ… وبداية عمر جديد</p>
+  <button class="envelope-btn" id="open" aria-label="افتح الظرف"><span class="envelope"><span class="env-back"></span><span class="env-letter"></span><span class="env-flap"></span><span class="env-front"></span><span class="seal">M <span>&</span> J</span></span><span class="tap">اضغط لفتح الظرف <b>↗</b></span></button>
+ </div>
+</div>
+<main class="site" id="site">
+<header class="hero">
+ <div class="hero-photo"></div><div class="hero-frame"></div>
+ <div class="hero-content">
+  <div class="hero-kicker">بكل فرح ومحبة</div>
+  <h2 class="hero-title">Mudar <em>&</em> Joula</h2>
+  <div class="hero-line"></div>
+  <div class="hero-message">يسعدنا أن نشارككم أجمل لحظاتنا،<br>وأن تكونوا جزءاً من فرحتنا وبداية حكايتنا.</div>
+ </div>
+ <a class="scroll" href="#welcome">اكتشفوا التفاصيل</a>
+</header>
+<section class="section welcome" id="welcome">
+ <div class="names-card">Mudar <em>&</em> Joula</div>
+ <div class="photo-band"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1500&q=88" alt="أجواء احتفال زفاف"></div>
+</section>
+<section class="section details" id="details">
+ <div class="details-head"><div class="section-label">موعد فرحتنا</div><h2>خلّونا نلتقي ونحتفل سوا</h2><p>كل التفاصيل التي تحتاجون معرفتها</p></div>
+ <div class="detail-grid">
+  <article class="detail-card"><div class="detail-icon">♡</div><div class="detail-name">التاريخ</div><div class="detail-main">الثلاثاء</div><div class="detail-sub">12 كانون الثاني 2027</div></article>
+  <article class="detail-card"><div class="detail-icon">◷</div><div class="detail-name">الوقت</div><div class="detail-main">6:30 مساءً</div><div class="detail-sub">السادسة والنصف مساءً</div></article>
+  <article class="detail-card"><div class="detail-icon">⌖</div><div class="detail-name">المكان</div><div class="detail-main">جنة طرطوس</div><div class="detail-sub">طرطوس</div></article>
+ </div>
+ <div class="count-wrap"><div class="count-title">باقي على فرحتنا</div><div class="count"><div class="count-unit"><b id="days">--</b><span>يوم</span></div><i class="count-sep">:</i><div class="count-unit"><b id="hours">--</b><span>ساعة</span></div><i class="count-sep">:</i><div class="count-unit"><b id="minutes">--</b><span>دقيقة</span></div><i class="count-sep">:</i><div class="count-unit"><b id="seconds">--</b><span>ثانية</span></div></div></div>
+</section>
+<section class="section photo-section">
+ <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1200&q=85" alt="تفاصيل زهور واحتفال">
+ <div class="photo-words"><div class="orn">✿</div><h2>One day.<br>One love.<br>Forever.</h2><p>أجمل الأيام هي التي تجمعنا بالأشخاص الذين نحبهم.</p></div>
+</section>
+<section class="section rsvp">
+ <div class="section-label">ننتظر تأكيدكم</div><h2>بتفرحنا مشاركتكم</h2>
+ <p>يرجى تأكيد الحضور أو الاعتذار<br>قبل تاريخ</p>
+ <div class="rsvp-date">06 · 01 · 2027</div>
+ <p class="rsvp-note">شاكرين محبتكم واهتمامكم</p>
+</section>
+<footer class="footer"><div class="footer-names">Mudar <em>&</em> Joula</div><div class="forever">A lifetime of love begins with you.</div><div class="footer-bottom"><span>12 كانون الثاني 2027</span><span>جنة طرطوس · طرطوس</span></div></footer>
+</main>
+<script>
+const openBtn=document.getElementById('open'),intro=document.getElementById('intro'),site=document.getElementById('site');
+openBtn.addEventListener('click',()=>{openBtn.classList.add('open');setTimeout(()=>{intro.classList.add('hide');site.classList.add('show');},850);});
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.section,.detail-card,.photo-band').forEach(e=>{e.classList.add('reveal');obs.observe(e)});
+function tick(){let t=new Date('2027-01-12T18:30:00+02:00').getTime(),d=Math.max(0,t-Date.now());let vals=[Math.floor(d/86400000),Math.floor(d%86400000/3600000),Math.floor(d%3600000/60000),Math.floor(d%60000/1000)];['days','hours','minutes','seconds'].forEach((id,i)=>document.getElementById(id).textContent=String(vals[i]).padStart(2,'0'))}tick();setInterval(tick,1000);
+</script></body></html>
